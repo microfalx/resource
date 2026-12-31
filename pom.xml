@@ -25,13 +25,13 @@
 
     <groupId>net.microfalx.resource</groupId>
     <artifactId>resource</artifactId>
-    <version>1.0.4-SNAPSHOT</version>
+    <version>1.1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <parent>
         <groupId>net.microfalx</groupId>
         <artifactId>pom</artifactId>
-        <version>1.0.22</version>
+        <version>1.1.2</version>
     </parent>
 
     <name>Resource</name>
@@ -74,8 +74,8 @@
     <inceptionYear>2022</inceptionYear>
 
     <properties>
-        <java.version>17</java.version>
-        <bom.version>1.0.26</bom.version>
+        <java.version>21</java.version>
+        <bom.version>1.1.0</bom.version>
         <lang.version>1.0.7-SNAPSHOT</lang.version>
         <metrics.version>1.0.3-SNAPSHOT</metrics.version>
 

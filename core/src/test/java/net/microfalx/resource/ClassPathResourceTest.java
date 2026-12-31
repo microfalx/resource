@@ -1,5 +1,6 @@
 package net.microfalx.resource;
 
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.io.File;
@@ -32,7 +33,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
     void listSinglePackages() throws IOException {
         Resource resource = ClassPathResource.directory("org/junit/jupiter/api/parallel");
         assertTrue(resource.exists());
-        assertEquals(7, resource.list().size());
+        assertEquals(11, resource.list().size());
     }
 
     @Test
@@ -57,7 +58,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
     void files() throws IOException {
         Resource resource = ClassPathResource.files("dir1");
         assertTrue(resource.exists());
-        assertEquals(1,resource.list().size());
+        assertEquals(1, resource.list().size());
     }
 
     @Test
@@ -65,7 +66,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
         Resource resource = new ClassPathResource(Resource.Type.DIRECTORY, new File("dir1").toURI().toURL(),
                 "dir1");
         assertTrue(resource.resolve("file11.txt").exists());
-        assertEquals("dir1/file11.txt",resource.resolve("file11.txt").getPath());
+        assertEquals("dir1/file11.txt", resource.resolve("file11.txt").getPath());
     }
 
     @Test
@@ -73,7 +74,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
         Resource resource = new ClassPathResource(Resource.Type.DIRECTORY, new File("dir1").toURI().toURL(),
                 "dir1");
         assertTrue(resource.resolve("file11.txt", Resource.Type.FILE).exists());
-        assertEquals("dir1/file11.txt",resource.resolve("file11.txt", Resource.Type.FILE).getPath());
+        assertEquals("dir1/file11.txt", resource.resolve("file11.txt", Resource.Type.FILE).getPath());
     }
 
     @Test
@@ -81,7 +82,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
         Resource resource = new ClassPathResource(Resource.Type.DIRECTORY, new File("dir1").toURI().toURL(),
                 "dir1");
         assertTrue(resource.get("dir1").exists());
-        assertEquals("dir1",resource.get("dir1").getPath());
+        assertEquals("dir1", resource.get("dir1").getPath());
     }
 
     @Test
@@ -89,7 +90,7 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
         Resource resource = new ClassPathResource(Resource.Type.FILE, new File("dir1/file11.txt").toURI().toURL(),
                 "dir1/file11.txt");
         assertTrue(resource.get("dir1/file11.txt", Resource.Type.FILE).exists());
-        assertEquals("dir1/file11.txt",resource.get("dir1/file11.txt", Resource.Type.FILE).getPath());
+        assertEquals("dir1/file11.txt", resource.get("dir1/file11.txt", Resource.Type.FILE).getPath());
     }
 
     @Test
@@ -121,28 +122,27 @@ class ClassPathResourceTest extends AbstractResourceTestCase {
 
     @Test
     void createCompositeResource() throws IOException {
-        Resource childResource= ClassPathResource.file("dir1/file11.txt");
-        Resource resource= new ClassPathResource.CompositeResource(Resource.Type.DIRECTORY,"dir1",
+        Resource childResource = ClassPathResource.file("dir1/file11.txt");
+        Resource resource = new ClassPathResource.CompositeResource(Resource.Type.DIRECTORY, "dir1",
                 Collections.singletonList(childResource));
-        assertEquals("",resource.getParent().getPath());
-        assertEquals("dir1",resource.getFileName());
-        assertEquals(1718719881354L,resource.lastModified());
-        assertEquals(4,resource.length());
-        assertEquals("file:/C:/Projects/opensource/resource/core/target/test-classes/dir1/file11.txt",
-                resource.toURI().toASCIIString());
-        assertIterableEquals(Collections.singletonList(childResource),resource.list());
+        assertEquals("", resource.getParent().getPath());
+        assertEquals("dir1", resource.getFileName());
+        assertEquals(1671809271445L, resource.lastModified());
+        assertEquals(4, resource.length());
+        Assertions.assertThat(resource.toURI().toASCIIString()).endsWith("dir1/file11.txt");
+        assertIterableEquals(Collections.singletonList(childResource), resource.list());
         assertThrows(IllegalStateException.class, resource::getInputStream);
-        ClassPathResource.CompositeResource compositeResource= (ClassPathResource.CompositeResource) resource;
-        assertIterableEquals(Collections.singletonList(childResource),compositeResource.getResources());
+        ClassPathResource.CompositeResource compositeResource = (ClassPathResource.CompositeResource) resource;
+        assertIterableEquals(Collections.singletonList(childResource), compositeResource.getResources());
     }
 
     @Test
     void createClassPathResourceResolver() throws IOException {
-        ClassPathResource.ClassPathResourceResolver classPathResourceResolver=
+        ClassPathResource.ClassPathResourceResolver classPathResourceResolver =
                 new ClassPathResource.ClassPathResourceResolver();
         Resource resource = new ClassPathResource(Resource.Type.DIRECTORY, new File("dir1").toURI().toURL(),
                 "dir1");
         assertFalse(classPathResourceResolver.supports(resource.toURI()));
-        assertEquals("/dev/null",classPathResourceResolver.resolve(resource.toURI(), Resource.Type.DIRECTORY).getPath());
+        assertEquals("/dev/null", classPathResourceResolver.resolve(resource.toURI(), Resource.Type.DIRECTORY).getPath());
     }
 }

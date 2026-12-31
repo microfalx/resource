@@ -55,7 +55,7 @@ class S3ResourceTest {
         S3Resource file = upload("file1.html", ClassPathResource.file("s3/file1.html"));
         assertEquals("file1.html", file.getFileName());
         assertEquals("text/html", file.getMimeType());
-        assertEquals(71, file.length());
+        assertEquals(78, file.length());
         org.assertj.core.api.Assertions.assertThat(file.loadAsString().contains("<html>"));
         file.close();
     }

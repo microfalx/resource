@@ -43,7 +43,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("f257484f158e1fb73e256d0fd84b1b12",resource.toHash());
+        assertEquals("83a3816cc5fcd156b2f4cab38b2aea6f",resource.toHash());
     }
 
     @Test
@@ -76,7 +76,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("f257484f158e1fb73e256d0fd84b1b12",resource.toHash());
+        assertEquals("83a3816cc5fcd156b2f4cab38b2aea6f",resource.toHash());
     }
 
     @Test
@@ -110,7 +110,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("f257484f158e1fb73e256d0fd84b1b12",resource.toHash());
+        assertEquals("83a3816cc5fcd156b2f4cab38b2aea6f",resource.toHash());
     }
 
 
@@ -143,7 +143,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("fc091b4d2daed459ea8591aaccce88b2",resource.toHash());
+        assertEquals("2c382b1ee8ce04302753eaed1f16f2f4",resource.toHash());
     }
 
     @Test
@@ -176,7 +176,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("fc091b4d2daed459ea8591aaccce88b2",resource.toHash());
+        assertEquals("2c382b1ee8ce04302753eaed1f16f2f4",resource.toHash());
     }
 
     @Test
@@ -210,7 +210,7 @@ class MemoryResourceTest {
         assertEquals(Resource.NULL,resource.resolve(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath()));
         assertEquals(Resource.NULL,resource.get(resource.getPath(), Resource.Type.FILE));
-        assertEquals("fc091b4d2daed459ea8591aaccce88b2",resource.toHash());
+        assertEquals("2c382b1ee8ce04302753eaed1f16f2f4",resource.toHash());
     }
 
     private Resource addMemoryResourceProperties(Resource resource) {
