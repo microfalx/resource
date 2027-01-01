@@ -8,7 +8,6 @@ import net.microfalx.lang.*;
 import net.microfalx.metrics.Metrics;
 import net.microfalx.resource.*;
 import okhttp3.OkHttpClient;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.File;
 import java.io.IOException;
@@ -566,12 +565,12 @@ public class S3Resource extends AbstractStatefulResource<MinioClient, MinioClien
         }
 
         @Override
-        public void write(@NotNull byte[] b) throws IOException {
+        public void write(byte[] b) throws IOException {
             delegate.write(b);
         }
 
         @Override
-        public void write(@NotNull byte[] b, int off, int len) throws IOException {
+        public void write(byte[] b, int off, int len) throws IOException {
             delegate.write(b, off, len);
         }
 
